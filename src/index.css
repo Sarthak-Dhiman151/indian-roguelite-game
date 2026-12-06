@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-pixel: 'Press Start 2P', monospace;
+    --font-ui: 'Chakra Petch', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * {
+    user-select: none;
+    -webkit-user-select: none;
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #090612;
+    color: #FFFBEB;
+    font-family: var(--font-ui);
+    overflow: hidden;
+  }
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Temple Carved Octagonal Card Clip */
+.temple-card {
+  clip-path: polygon(
+    10px 0, calc(100% - 10px) 0,
+    100% 10px, 100% calc(100% - 10px),
+    calc(100% - 10px) 100%, 10px 100%,
+    0 calc(100% - 10px), 0 10px
+  );
+}
+
+.temple-card-sm {
+  clip-path: polygon(
+    6px 0, calc(100% - 6px) 0,
+    100% 6px, 100% calc(100% - 6px),
+    calc(100% - 6px) 100%, 6px 100%,
+    0 calc(100% - 6px), 0 6px
+  );
+}
+
+/* Pixel Gold Frame Shadow */
+.gold-frame {
+  border: 2px solid #F59E0B;
+  box-shadow: 0 0 0 2px #090612, inset 0 0 18px rgba(245, 158, 11, 0.16), 0 8px 24px rgba(0, 0, 0, 0.75);
+}
+
+.gold-frame-subtle {
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  box-shadow: inset 0 0 12px rgba(245, 158, 11, 0.08);
+}
+
+/* Custom Scrollbar for Modals */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #110b1f;
+}
+::-webkit-scrollbar-thumb {
+  background: #92400e;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f59e0b;
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.6));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(255, 107, 26, 0.95));
+  }
+}
+
+.animate-saffron-glow {
+  animation: pulse-glow 2.2s infinite ease-in-out;
+}
