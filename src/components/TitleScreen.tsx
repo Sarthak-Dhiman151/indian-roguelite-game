@@ -1,6 +1,6 @@
 import React from 'react';
 import { BookOpen, ArrowRight, Play } from 'lucide-react';
-import { AVATARS, AvatarDefinition, WEAPONS } from '../data/gameData';
+import { AVATARS, AvatarDefinition, WAVE_CONFIGS, WEAPONS } from '../data/gameData';
 import { PixelWeaponIcon } from './PixelWeaponIcon';
 
 interface TitleScreenProps {
@@ -26,7 +26,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
           <div className="flex items-stretch border-2 border-ink bg-paper mb-3">
             <div className="b-label px-3 py-2 b-invert flex items-center">RANN-BHOOMI</div>
             <div className="b-label px-3 py-2 flex-1 flex items-center border-l-2 border-ink text-muted">
-              SURVIVE 10 WAVES
+              SURVIVE {WAVE_CONFIGS.length} WAVES
             </div>
             <button
               onClick={onOpenCodex}
@@ -53,7 +53,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                 <p className="text-[13px] leading-relaxed text-ink-soft">
                   Your weapons fire on their own. Focus on moving, dodging and
                   positioning. Survive each wave, spend gold on upgrades between
-                  waves, and defeat Ravana on wave 10.
+                  waves, and defeat Ravana on the final wave.
                 </p>
               </div>
             </div>
