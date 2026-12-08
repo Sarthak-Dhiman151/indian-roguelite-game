@@ -19,7 +19,7 @@ export const CodexModal: React.FC<CodexModalProps> = ({ onClose }) => {
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 backdrop-blur-[2px] p-2 sm:p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-void/90 backdrop-blur-[2px] p-2 sm:p-4">
       <div className="max-w-5xl w-full b-panel-hard flex flex-col max-h-[92vh]">
         {/* HEADER */}
         <div className="flex items-stretch border-b-2 border-ink shrink-0">
@@ -27,8 +27,8 @@ export const CodexModal: React.FC<CodexModalProps> = ({ onClose }) => {
             <span className="b-label">CODEX</span>
           </div>
           <div className="flex-1 px-3 py-2 flex flex-col justify-center min-w-0">
-            <span className="b-label-sm text-muted leading-none mb-0.5">REFERENCE</span>
-            <span className="b-label truncate">ASTRAS / RAKSHASAS / RELICS</span>
+            <span className="b-label-sm text-muted leading-none mb-0.5">REFERENCE GUIDE</span>
+            <span className="b-label truncate text-ink">WEAPONS, ENEMIES, RELICS</span>
           </div>
           <button
             onClick={onClose}
@@ -48,7 +48,7 @@ export const CodexModal: React.FC<CodexModalProps> = ({ onClose }) => {
                 key={t.id}
                 onClick={() => setTab(t.id)}
                 className={`flex-1 flex items-center justify-between px-2.5 py-1.5 border-r-2 border-ink last:border-r-0 transition-colors cursor-pointer ${
-                  active ? 'b-invert' : 'hover:bg-paper-dim'
+                  active ? 'b-invert' : 'hover:bg-paper-dim text-ink-soft'
                 }`}
               >
                 <span className="b-label-sm">{t.label}</span>
@@ -69,11 +69,11 @@ export const CodexModal: React.FC<CodexModalProps> = ({ onClose }) => {
                 return (
                   <div key={w.id} className="b-panel flex flex-col">
                     <div className="flex items-center gap-2 p-2 border-b-2 border-ink">
-                      <div className="w-9 h-9 border-2 border-ink bg-paper-dim flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 border-2 border-paper-ink bg-paper-dim flex items-center justify-center shrink-0">
                         <PixelWeaponIcon weaponId={w.id} size={24} />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="b-label truncate">{w.name}</div>
+                        <div className="b-label truncate text-ink">{w.name}</div>
                         <div className="b-label-sm text-muted truncate">
                           {w.sanskritName}
                         </div>
@@ -111,7 +111,7 @@ export const CodexModal: React.FC<CodexModalProps> = ({ onClose }) => {
                         <div
                           key={k as string}
                           className={`px-1.5 py-1 flex justify-between ${
-                            j > 0 ? 'border-l border-ink/25' : ''
+                            j > 0 ? 'border-l border-paper-ink' : ''
                           }`}
                         >
                           <span className="text-muted">{k}</span>
@@ -131,7 +131,7 @@ export const CodexModal: React.FC<CodexModalProps> = ({ onClose }) => {
                 <div key={e.id} className="b-panel flex flex-col">
                   <div className="flex items-center justify-between gap-2 p-2 border-b-2 border-ink">
                     <div className="min-w-0">
-                      <div className="b-label truncate">{e.name}</div>
+                      <div className="b-label truncate text-ink">{e.name}</div>
                       <div className="b-label-sm text-muted truncate">
                         {e.sanskritName}
                       </div>
@@ -157,7 +157,7 @@ export const CodexModal: React.FC<CodexModalProps> = ({ onClose }) => {
                       <div
                         key={k as string}
                         className={`px-1.5 py-1 flex justify-between ${
-                          j > 0 ? 'border-l border-ink/25' : ''
+                          j > 0 ? 'border-l border-paper-ink' : ''
                         }`}
                       >
                         <span className="text-muted">{k}</span>
@@ -176,7 +176,7 @@ export const CodexModal: React.FC<CodexModalProps> = ({ onClose }) => {
                 <div key={r.id} className="b-panel flex flex-col">
                   <div className="flex items-center justify-between gap-2 p-2 border-b-2 border-ink">
                     <div className="min-w-0">
-                      <div className="b-label truncate">{r.name}</div>
+                      <div className="b-label truncate text-ink">{r.name}</div>
                       <div className="b-label-sm text-muted truncate">
                         {r.sanskritName}
                       </div>

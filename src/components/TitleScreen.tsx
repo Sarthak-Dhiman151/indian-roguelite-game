@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, ArrowRight } from 'lucide-react';
+import { BookOpen, ArrowRight, Play } from 'lucide-react';
 import { AVATARS, AvatarDefinition, WEAPONS } from '../data/gameData';
 import { PixelWeaponIcon } from './PixelWeaponIcon';
 
@@ -22,102 +22,100 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
     <div className="fixed inset-0 z-30 overflow-y-auto b-grid-bg">
       <div className="min-h-full flex items-start justify-center p-3 sm:p-6">
         <div className="w-full max-w-6xl">
-          {/* TOP META STRIP */}
+          {/* META STRIP */}
           <div className="flex items-stretch border-2 border-ink bg-paper mb-3">
             <div className="b-label px-3 py-2 b-invert flex items-center">RANN-BHOOMI</div>
-            <div className="b-label px-3 py-2 flex-1 flex items-center border-l-2 border-ink tracking-[0.2em]">
-              ARENA SURVIVAL / ROGUELITE
-            </div>
-            <div className="b-label px-3 py-2 border-l-2 border-ink hidden sm:flex items-center">
-              10 WAVES / 03 BOSSES
+            <div className="b-label px-3 py-2 flex-1 flex items-center border-l-2 border-ink text-muted">
+              SURVIVE 10 WAVES
             </div>
             <button
               onClick={onOpenCodex}
-              className="b-label px-3 py-2 border-l-2 border-ink flex items-center gap-1.5 hover:bg-ink hover:text-paper transition-colors cursor-pointer"
+              className="b-label px-3 py-2 border-l-2 border-ink flex items-center gap-1.5 hover:bg-ink hover:text-void transition-colors cursor-pointer"
             >
               <BookOpen className="w-3.5 h-3.5" />
               CODEX
             </button>
           </div>
 
-          {/* HERO SHEET */}
+          {/* HERO */}
           <div className="b-panel-hard p-4 sm:p-6 mb-3">
             <div className="flex flex-col lg:flex-row lg:items-end gap-4">
               <div className="flex-1">
-                <div className="b-label text-accent mb-2">कॊदण्ड राम</div>
+                <div className="b-label text-accent mb-2">A RAMAYANA ARENA ROGUELITE</div>
                 <h1 className="b-display text-[13vw] sm:text-6xl lg:text-7xl xl:text-8xl text-ink">
                   KODANDA
                   <br />
                   RAMA
                 </h1>
               </div>
-              <div className="lg:w-64 shrink-0 border-t-2 lg:border-t-0 lg:border-l-2 border-ink pt-3 lg:pt-0 lg:pl-4">
-                <div className="b-label mb-1.5">BRIEF</div>
-                <p className="text-xs sm:text-[13px] leading-snug text-ink-soft">
-                  Wield six orbiting Astras. Hold the line against Lanka&apos;s
-                  Rakshasa hordes. Forge weapons between waves and bring down
-                  ten-headed Ravana.
+              <div className="lg:w-72 shrink-0 border-t-2 lg:border-t-0 lg:border-l-2 border-ink pt-3 lg:pt-0 lg:pl-4">
+                <div className="b-label text-ink mb-1.5">WHAT YOU DO</div>
+                <p className="text-[13px] leading-relaxed text-ink-soft">
+                  Your weapons fire on their own. Focus on moving, dodging and
+                  positioning. Survive each wave, spend gold on upgrades between
+                  waves, and defeat Ravana on wave 10.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* ASPECT SELECTION */}
+          {/* STEP 1 */}
           <div className="flex items-baseline justify-between mb-2">
-            <div className="b-label flex items-center gap-2">
-              <span className="bg-ink text-paper px-1.5 py-0.5">01</span>
-              SELECT ASPECT
+            <div className="b-label flex items-center gap-2 text-ink">
+              <span className="bg-ink text-void px-1.5 py-0.5">1</span>
+              PICK YOUR HERO
             </div>
             <div className="b-label-sm text-muted hidden sm:block">
-              {AVATARS.length} AVAILABLE
+              {AVATARS.length} HEROES
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 mb-3">
-            {AVATARS.map((av, i) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5 mb-4">
+            {AVATARS.map((av) => {
               const isSelected = av.id === selectedAvatarId;
               return (
                 <button
                   key={av.id}
                   onClick={() => onSelectAvatar(av.id)}
-                  className={`text-left p-3 flex flex-col justify-between transition-transform duration-75 cursor-pointer min-h-[210px] ${
+                  className={`text-left p-3 flex flex-col justify-between transition-transform duration-75 cursor-pointer min-h-[200px] border-2 ${
                     isSelected
-                      ? 'b-panel-accent -translate-x-0.5 -translate-y-0.5 shadow-[5px_5px_0_0_#111110]'
-                      : 'b-panel hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_#111110]'
+                      ? 'bg-accent border-accent shadow-[5px_5px_0_0_#000] -translate-y-0.5'
+                      : 'b-panel hover:border-ink hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_#000]'
                   }`}
-                  style={{ borderColor: '#111110', borderWidth: 2 }}
                 >
                   <div>
-                    <div className="flex items-start justify-between mb-2">
+                    <div className="flex items-start justify-between mb-2 gap-2">
                       <span
                         className={`b-label-sm ${
-                          isSelected ? 'text-paper' : 'text-muted'
+                          isSelected ? 'text-void/70' : 'text-muted'
                         }`}
                       >
                         {av.sanskritTitle}
                       </span>
-                      <span
-                        className={`b-num text-[11px] leading-none ${
-                          isSelected ? 'text-paper' : 'text-paper-ink'
-                        }`}
-                      >
-                        {String(i + 1).padStart(2, '0')}
-                      </span>
+                      {isSelected && (
+                        <span className="b-label-sm bg-void text-ink px-1 py-0.5 shrink-0">
+                          SELECTED
+                        </span>
+                      )}
                     </div>
 
-                    <h3 className="b-display text-lg leading-none mb-1">
+                    <h3
+                      className={`b-display text-base leading-none mb-1 ${
+                        isSelected ? 'text-void' : 'text-ink'
+                      }`}
+                    >
                       {av.name}
                     </h3>
                     <div
                       className={`b-label-sm mb-2 ${
-                        isSelected ? 'text-paper/80' : 'text-muted'
+                        isSelected ? 'text-void/70' : 'text-accent'
                       }`}
                     >
                       {av.subtitle}
                     </div>
                     <p
                       className={`text-[11px] leading-snug mb-3 ${
-                        isSelected ? 'text-paper/90' : 'text-ink-soft'
+                        isSelected ? 'text-void/80' : 'text-ink-soft'
                       }`}
                     >
                       {av.description}
@@ -126,27 +124,27 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
 
                   <div
                     className={`pt-2 border-t-2 ${
-                      isSelected ? 'border-paper/40' : 'border-ink'
+                      isSelected ? 'border-void/30' : 'border-paper-ink'
                     }`}
                   >
                     <div
                       className={`b-label-sm mb-1.5 ${
-                        isSelected ? 'text-paper/70' : 'text-muted'
+                        isSelected ? 'text-void/70' : 'text-muted'
                       }`}
                     >
-                      LOADOUT
+                      STARTS WITH
                     </div>
                     <div className="flex items-center gap-1.5 flex-wrap">
                       {av.startingWeapons.map((sw, idx) => (
                         <span
                           key={idx}
-                          className={`flex items-center gap-1 px-1.5 py-0.5 border-2 ${
+                          className={`flex items-center gap-1 px-1.5 py-0.5 border ${
                             isSelected
-                              ? 'border-paper/50 bg-black/15'
-                              : 'border-ink bg-paper-dim'
+                              ? 'border-void/40 bg-void/10'
+                              : 'border-ink/30 bg-paper-dim'
                           }`}
                         >
-                          <PixelWeaponIcon weaponId={sw.id} size={18} />
+                          <PixelWeaponIcon weaponId={sw.id} size={16} />
                           <span className="b-label-sm">
                             {WEAPONS[sw.id].name.split(' ')[0]}
                           </span>
@@ -159,39 +157,59 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
             })}
           </div>
 
-          {/* CONTROLS + CTA */}
-          <div className="flex flex-col lg:flex-row items-stretch gap-2.5">
-            <div className="flex-1 grid grid-cols-3 border-2 border-ink bg-paper">
-              {[
-                { k: 'MOVE', v: 'WASD / ARROWS' },
-                { k: 'DASH', v: 'SPACE / SHIFT' },
-                { k: 'ASTRA', v: 'Q / E' },
-              ].map((c, i) => (
-                <div
-                  key={c.k}
-                  className={`p-2.5 ${i > 0 ? 'border-l-2 border-ink' : ''}`}
-                >
-                  <div className="b-label-sm text-muted mb-0.5">{c.k}</div>
-                  <div className="b-num text-[11px] text-ink">{c.v}</div>
-                </div>
-              ))}
+          {/* STEP 2 — CONTROLS + CTA */}
+          <div className="flex items-baseline mb-2">
+            <div className="b-label flex items-center gap-2 text-ink">
+              <span className="bg-ink text-void px-1.5 py-0.5">2</span>
+              LEARN THE 3 CONTROLS
             </div>
-
-            <button
-              onClick={() => onStartGame(currentAvatar)}
-              className="b-btn b-btn-primary !text-[11px] !px-6 !py-4 lg:w-72 justify-between"
-            >
-              <span>DRAW THE BOW</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
           </div>
 
-          {/* FOOTNOTE */}
-          <div className="flex items-center justify-between mt-3 b-label-sm text-muted">
-            <span>FAN TRIBUTE / NON-COMMERCIAL</span>
-            <span className="hidden sm:block">
-              SELECTED: {currentAvatar.name.toUpperCase()}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 mb-3">
+            {[
+              {
+                key: 'MOVE',
+                keys: 'WASD or ARROWS',
+                note: 'On mobile, drag anywhere',
+              },
+              {
+                key: 'DASH',
+                keys: 'SPACE or SHIFT',
+                note: 'Brief invulnerability',
+              },
+              {
+                key: 'ULTIMATE',
+                keys: 'Q or E',
+                note: 'Only when charge is 100%',
+              },
+            ].map((c) => (
+              <div key={c.key} className="b-panel p-2.5 flex items-center gap-3">
+                <div className="b-num text-lg font-extrabold text-accent leading-none shrink-0 w-14">
+                  {c.key === 'ULTIMATE' ? 'ULT' : c.key}
+                </div>
+                <div className="min-w-0">
+                  <div className="b-num text-[11px] font-bold text-ink">{c.keys}</div>
+                  <div className="b-label-sm text-muted">{c.note}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* BIG CTA */}
+          <button
+            onClick={() => onStartGame(currentAvatar)}
+            className="b-btn b-btn-primary w-full !py-4 !text-[13px] !justify-between mb-3"
+          >
+            <span className="flex items-center gap-2">
+              <Play className="w-4 h-4" />
+              START RUN AS {currentAvatar.name.toUpperCase()}
             </span>
+            <ArrowRight className="w-5 h-5" />
+          </button>
+
+          <div className="flex items-center justify-between pb-2 b-label-sm text-muted">
+            <span>FAN TRIBUTE / NOT AFFILIATED</span>
+            <span className="hidden sm:block">WEAPONS FIRE AUTOMATICALLY</span>
           </div>
         </div>
       </div>

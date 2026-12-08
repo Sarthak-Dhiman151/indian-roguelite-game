@@ -74,7 +74,7 @@ export const YajnaShopModal: React.FC<YajnaShopModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-40 flex items-start sm:items-center justify-center bg-ink/60 backdrop-blur-[2px] p-2 sm:p-4 overflow-y-auto">
+    <div className="fixed inset-0 z-40 flex items-start sm:items-center justify-center bg-void/92 backdrop-blur-[2px] p-2 sm:p-4 overflow-y-auto">
       <div className="max-w-6xl w-full b-panel-hard flex flex-col my-2 sm:my-0 max-h-[95vh]">
         {/* HEADER */}
         <div className="flex items-stretch border-b-2 border-ink shrink-0">
@@ -112,14 +112,14 @@ export const YajnaShopModal: React.FC<YajnaShopModalProps> = ({
             {/* LEFT: OFFERINGS + ARSENAL */}
             <div className="lg:col-span-8 flex flex-col gap-2.5">
               <div>
-                <div className="b-label-sm text-muted mb-1.5">OFFERINGS</div>
+                <div className="b-label-sm text-muted mb-1.5">BUY UPGRADES</div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2">
                   {shopItems.map((item, idx) => {
                     if (item.purchased) {
                       return (
                         <div
                           key={item.slotId}
-                          className="min-h-[190px] border-2 border-dashed border-ink/30 flex flex-col items-center justify-center"
+                          className="min-h-[190px] border-2 border-dashed border-paper-ink flex flex-col items-center justify-center"
                         >
                           <span className="b-label-sm text-muted">ACQUIRED</span>
                         </div>
@@ -146,7 +146,7 @@ export const YajnaShopModal: React.FC<YajnaShopModalProps> = ({
                             className="flex-1 px-1.5 py-1 flex items-center"
                             style={{ background: style.border }}
                           >
-                            <span className="b-label-sm !text-[7px] text-[#111110]">
+                            <span className="b-label-sm !text-[7px] !text-void">
                               {item.kind === 'weapon' ? TIER_NAMES[tier] : 'RELIC'}
                             </span>
                           </div>
@@ -174,7 +174,7 @@ export const YajnaShopModal: React.FC<YajnaShopModalProps> = ({
                             return (
                               <>
                                 <div className="flex items-center gap-1.5 mb-1.5">
-                                  <div className="w-8 h-8 border-2 border-ink bg-paper-dim flex items-center justify-center shrink-0">
+                                  <div className="w-8 h-8 border-2 border-paper-ink bg-paper-dim flex items-center justify-center shrink-0">
                                     <PixelWeaponIcon weaponId={def.id} size={20} />
                                   </div>
                                   <div className="min-w-0">
@@ -195,7 +195,7 @@ export const YajnaShopModal: React.FC<YajnaShopModalProps> = ({
                                   ))}
                                 </div>
 
-                                <p className="text-[10px] leading-snug text-ink-soft mb-1.5 flex-1">
+                                <p className="text-[10px] leading-relaxed text-ink-soft mb-1.5 flex-1">
                                   {def.specialEffect}
                                 </p>
 
@@ -204,7 +204,7 @@ export const YajnaShopModal: React.FC<YajnaShopModalProps> = ({
                                     <span className="text-muted">DMG</span>
                                     <span className="font-bold">{scaled.damage}</span>
                                   </div>
-                                  <div className="px-1.5 py-0.5 flex justify-between border-l border-ink/25">
+                                  <div className="px-1.5 py-0.5 flex justify-between border-l border-paper-ink">
                                     <span className="text-muted">CD</span>
                                     <span className="font-bold">
                                       {(scaled.cooldownMs / 1000).toFixed(1)}s
@@ -218,7 +218,7 @@ export const YajnaShopModal: React.FC<YajnaShopModalProps> = ({
                           {item.kind === 'relic' && item.relic && (
                             <>
                               <div className="flex items-center gap-1.5 mb-1.5">
-                                <div className="w-8 h-8 border-2 border-ink bg-paper-dim flex items-center justify-center shrink-0">
+                                <div className="w-8 h-8 border-2 border-paper-ink bg-paper-dim flex items-center justify-center shrink-0">
                                   <span className="b-num text-[11px] font-extrabold">R</span>
                                 </div>
                                 <div className="min-w-0">
@@ -249,7 +249,7 @@ export const YajnaShopModal: React.FC<YajnaShopModalProps> = ({
                         >
                           {canAutoMerge ? (
                             <>
-                              <Hammer className="w-3 h-3" /> MERGE / {item.cost}
+                              <Hammer className="w-3 h-3" /> UPGRADE / {item.cost}
                             </>
                           ) : (
                             <>BUY / {item.cost}</>
@@ -265,10 +265,10 @@ export const YajnaShopModal: React.FC<YajnaShopModalProps> = ({
               <div className="b-inset p-2">
                 <div className="flex items-baseline justify-between mb-1.5">
                   <span className="b-label">
-                    ARSENAL <span className="text-muted">{weapons.length}/6</span>
+                    YOUR WEAPONS <span className="text-muted">{weapons.length}/6</span>
                   </span>
                   <span className="b-label-sm text-muted hidden sm:block">
-                    MATCH TIER TO FORGE
+                    SAME WEAPON + SAME TIER = UPGRADE
                   </span>
                 </div>
 
@@ -279,7 +279,7 @@ export const YajnaShopModal: React.FC<YajnaShopModalProps> = ({
                       return (
                         <div
                           key={idx}
-                          className="h-28 border-2 border-dashed border-ink/30 flex flex-col items-center justify-center"
+                          className="h-28 border-2 border-dashed border-paper-ink flex flex-col items-center justify-center"
                         >
                           <span className="b-num text-[10px] text-muted">
                             {String(idx + 1).padStart(2, '0')}
@@ -300,7 +300,7 @@ export const YajnaShopModal: React.FC<YajnaShopModalProps> = ({
                             className="flex-1 px-1 py-0.5"
                             style={{ background: style.border }}
                           >
-                            <span className="b-num text-[8px] font-extrabold text-[#111110]">
+                            <span className="b-num text-[8px] font-extrabold !text-void">
                               T{['I', 'II', 'III', 'IV'][eq.tier - 1]}
                             </span>
                           </div>
@@ -353,7 +353,7 @@ export const YajnaShopModal: React.FC<YajnaShopModalProps> = ({
                     <span className="b-label-sm">STATS</span>
                   </div>
                   <div className="flex-1 px-2 py-1.5 flex items-center justify-end">
-                    <span className="b-label-sm text-muted">DHARMA ATTRIBUTES</span>
+                    <span className="b-label-sm text-muted">YOUR STATS</span>
                   </div>
                 </div>
 
@@ -375,8 +375,8 @@ export const YajnaShopModal: React.FC<YajnaShopModalProps> = ({
                     <div
                       key={k as string}
                       className={`flex justify-between items-baseline px-2 py-1 b-num text-[10px] ${
-                        i % 2 === 1 ? 'border-l border-ink/25' : ''
-                      } ${i > 1 ? 'border-t border-ink/20' : ''}`}
+                        i % 2 === 1 ? 'border-l border-paper-ink' : ''
+                      } ${i > 1 ? 'border-t border-paper-ink' : ''}`}
                     >
                       <span className="b-label-sm text-muted">{k}</span>
                       <span className="font-bold">{v}</span>
@@ -388,7 +388,7 @@ export const YajnaShopModal: React.FC<YajnaShopModalProps> = ({
               {/* SYNERGIES */}
               <div className="b-panel">
                 <div className="px-2 py-1.5 border-b-2 border-ink">
-                  <span className="b-label-sm">CLASS SYNERGIES</span>
+                  <span className="b-label-sm">SET BONUSES</span>
                 </div>
                 <div className="flex flex-col">
                   {(Object.keys(WEAPON_SYNERGIES) as WeaponClass[]).map((cls) => {
@@ -398,7 +398,7 @@ export const YajnaShopModal: React.FC<YajnaShopModalProps> = ({
                     return (
                       <div
                         key={cls}
-                        className={`px-2 py-1.5 border-b border-ink/20 last:border-b-0 ${
+                        className={`px-2 py-1.5 border-b border-paper-ink last:border-b-0 ${
                           on ? 'bg-paper-dim' : ''
                         }`}
                       >
