@@ -12,6 +12,9 @@ import {
   WeaponId,
 } from './data/gameData';
 import { BoonOption, rollThreeBoons } from './data/boonData';
+
+// Derived so adding waves in gameData never needs a matching edit here.
+const TOTAL_WAVES = WAVE_CONFIGS.length;
 import { soundEngine } from './audio/soundEngine';
 import { ArenaCanvas } from './components/ArenaCanvas';
 import { TopHud } from './components/TopHud';
@@ -260,7 +263,7 @@ export function App() {
     // Heal 30% of max HP at Yajna Altar
     setHp((h) => Math.min(effectiveStats.maxHp, h + Math.round(effectiveStats.maxHp * 0.3)));
 
-    if (wave === 10) {
+    if (wave >= TOTAL_WAVES) {
       setScreen('victory');
       return;
     }

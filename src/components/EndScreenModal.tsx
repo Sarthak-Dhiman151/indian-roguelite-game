@@ -35,7 +35,7 @@ export const EndScreenModal: React.FC<EndScreenModalProps> = ({
 
   const blurb =
     mode === 'victory'
-      ? 'You cleared wave 10 and restored Dharma across the three worlds.'
+      ? 'You cleared the final wave and restored Dharma across the three worlds.'
       : mode === 'defeat'
       ? `You fell on wave ${wave}. Upgrade earlier next run — spend gold between waves.`
       : 'The battle is on hold. Press resume to continue.';

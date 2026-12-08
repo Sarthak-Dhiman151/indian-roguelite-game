@@ -145,8 +145,86 @@ interface SwordSlashArc {
   maxLifeMs: number;
 }
 
-const WORLD_WIDTH = 1560;
-const WORLD_HEIGHT = 1060;
+// A much larger battlefield (about 3.4x the original area) so the hordes have
+// room to manoeuvre and the player has somewhere to run. 2872x1948 keeps the
+// original ~1.47 aspect ratio, so existing movement tuning and wave spawn
+// distances still feel right.
+const WORLD_WIDTH = 2872;
+const WORLD_HEIGHT = 1948;
+
+// Sacred regions painted on the floor. Purely environmental: they give the
+// field landmarks and pull the Ramayana theme into the play space itself.
+export interface ArenaRegion {
+  id: string;
+  name: string;
+  sanskrit: string;
+  /** Centre in world coordinates */
+  x: number;
+  y: number;
+  radius: number;
+  stroke: string;
+  fill: string;
+  /** Concentric ring count for the mandala motif */
+  rings: number;
+}
+
+export const ARENA_REGIONS: ArenaRegion[] = [
+  {
+    id: 'ayodhya',
+    name: 'Ayodhya',
+    sanskrit: 'अयोध्या',
+    x: WORLD_WIDTH * 0.5,
+    y: WORLD_HEIGHT * 0.5,
+    radius: 250,
+    stroke: 'rgba(245, 158, 11, 0.30)',
+    fill: 'rgba(245, 158, 11, 0.045)',
+    rings: 3,
+  },
+  {
+    id: 'dandaka',
+    name: 'Dandakaranya',
+    sanskrit: 'दण्डकारण्य',
+    x: WORLD_WIDTH * 0.16,
+    y: WORLD_HEIGHT * 0.2,
+    radius: 300,
+    stroke: 'rgba(52, 211, 153, 0.28)',
+    fill: 'rgba(16, 185, 129, 0.04)',
+    rings: 2,
+  },
+  {
+    id: 'panchavati',
+    name: 'Panchavati',
+    sanskrit: 'पञ्चवटी',
+    x: WORLD_WIDTH * 0.84,
+    y: WORLD_HEIGHT * 0.2,
+    radius: 260,
+    stroke: 'rgba(125, 211, 252, 0.28)',
+    fill: 'rgba(56, 189, 248, 0.04)',
+    rings: 5,
+  },
+  {
+    id: 'kishkindha',
+    name: 'Kishkindha',
+    sanskrit: 'किष्किन्धा',
+    x: WORLD_WIDTH * 0.18,
+    y: WORLD_HEIGHT * 0.8,
+    radius: 270,
+    stroke: 'rgba(253, 224, 71, 0.26)',
+    fill: 'rgba(250, 204, 21, 0.04)',
+    rings: 2,
+  },
+  {
+    id: 'lanka',
+    name: 'Lanka',
+    sanskrit: 'लङ्का',
+    x: WORLD_WIDTH * 0.84,
+    y: WORLD_HEIGHT * 0.8,
+    radius: 290,
+    stroke: 'rgba(248, 113, 113, 0.30)',
+    fill: 'rgba(239, 68, 68, 0.045)',
+    rings: 4,
+  },
+];
 
 export const ArenaCanvas: React.FC<ArenaCanvasProps> = ({
   paused,
@@ -1204,16 +1282,55 @@ export const ArenaCanvas: React.FC<ArenaCanvasProps> = ({
         ctx.stroke();
       }
 
-      // Sacred Center Surya Mandala on Arena Floor
+      // Sacred Regions (Ayodhya, Dandakaranya, Panchavati, Kishkindha, Lanka)
+      ARENA_REGIONS.forEach((rg) => {
+        ctx.save();
+        ctx.translate(rg.x, rg.y);
+
+        // Soft ground wash so each region reads as distinct terrain
+        ctx.fillStyle = rg.fill;
+        ctx.beginPath();
+        ctx.arc(0, 0, rg.radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Concentric mandala rings
+        ctx.strokeStyle = rg.stroke;
+        for (let i = 1; i <= rg.rings; i++) {
+          ctx.lineWidth = i === rg.rings ? 3 : 1.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, (rg.radius / rg.rings) * i, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Cardinal spokes for a chakra feel
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = rg.stroke;
+        for (let s = 0; s < 8; s++) {
+          const a = (Math.PI * 2 * s) / 8;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * (rg.radius * 0.42), Math.sin(a) * (rg.radius * 0.42));
+          ctx.lineTo(Math.cos(a) * (rg.radius * 0.92), Math.sin(a) * (rg.radius * 0.92));
+          ctx.stroke();
+        }
+
+        // Region name in world space
+        ctx.font = '600 15px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = rg.stroke;
+        ctx.fillText(rg.name.toUpperCase(), 0, rg.radius * 0.42);
+        ctx.restore();
+      });
+
+      // Central Surya Mandala of Ayodhya
       ctx.save();
       ctx.translate(WORLD_WIDTH / 2, WORLD_HEIGHT / 2);
-      ctx.strokeStyle = 'rgba(245, 158, 11, 0.14)';
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.22)';
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.arc(0, 0, 190, 0, Math.PI * 2);
+      ctx.arc(0, 0, 96, 0, Math.PI * 2);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(0, 0, 120, 0, Math.PI * 2);
+      ctx.arc(0, 0, 54, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
 
@@ -1422,6 +1539,59 @@ export const ArenaCanvas: React.FC<ArenaCanvasProps> = ({
       });
 
       ctx.restore();
+
+      // ============ MINIMAP (screen space, after camera restore) ============
+      // The battlefield is far larger than the viewport now, so a compass-style
+      // minimap keeps the player oriented and shows where each sacred region is.
+      {
+        const mmW = 168;
+        const mmH = Math.round((mmW * WORLD_HEIGHT) / WORLD_WIDTH);
+        const mmX = canvas.width - mmW - 14;
+        const mmY = canvas.height - mmH - 14;
+        const sx = mmW / WORLD_WIDTH;
+        const sy = mmH / WORLD_HEIGHT;
+
+        ctx.save();
+        // Frame
+        ctx.fillStyle = 'rgba(9, 6, 18, 0.82)';
+        ctx.fillRect(mmX, mmY, mmW, mmH);
+        ctx.strokeStyle = 'rgba(236, 231, 217, 0.55)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(mmX, mmY, mmW, mmH);
+
+        // Sacred regions as faint discs
+        ARENA_REGIONS.forEach((rg) => {
+          ctx.beginPath();
+          ctx.arc(mmX + rg.x * sx, mmY + rg.y * sy, rg.radius * sx, 0, Math.PI * 2);
+          ctx.strokeStyle = rg.stroke;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        });
+
+        // Enemies as small dots
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.85)';
+        st.enemies.forEach((en) => {
+          ctx.fillRect(mmX + en.x * sx - 1, mmY + en.y * sy - 1, 2, 2);
+        });
+
+        // Boss as a brighter, larger marker
+        st.enemies.forEach((en) => {
+          if (en.def.role !== 'boss') return;
+          ctx.fillStyle = '#FDE047';
+          ctx.fillRect(mmX + en.x * sx - 2.5, mmY + en.y * sy - 2.5, 5, 5);
+        });
+
+        // Player marker
+        ctx.fillStyle = '#34D399';
+        ctx.beginPath();
+        ctx.arc(mmX + st.playerX * sx, mmY + st.playerY * sy, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#090612';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.restore();
+      }
     };
 
     const loop = (now: number) => {

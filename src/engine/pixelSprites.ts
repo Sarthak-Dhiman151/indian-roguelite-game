@@ -318,6 +318,40 @@ export function getSpriteCache(): SpriteCache {
         '............',
       ],
     },
+    hanumandanda: {
+      pal: { 'Y': '#FBBF24', 'O': '#F59E0B', 'R': '#DC2626', 'W': '#FFFBEB', 'K': '#78350F' },
+      grid: [
+        '..RRRRRRRR..',
+        '..RYYYYYYR..',
+        '.RYOWWWWOYR.',
+        '.RYOWWWWOYR.',
+        '.RYOWWWWOYR.',
+        '..RYYYYYYR..',
+        '..RYYYYYYR..',
+        '..RKYYYYKR..',
+        '...RR..RR...',
+        '...K....K...',
+        '............',
+        '............',
+      ],
+    },
+    sharanga: {
+      pal: { 'V': '#A78BFA', 'P': '#7C3AED', 'Y': '#FDE047', 'W': '#FFFBEB' },
+      grid: [
+        '....VVVV....',
+        '..VVYYYYVV..',
+        '.VVYWWWWYVV.',
+        '.VYYWWWWYYV.',
+        '.VYYWWWWYYV.',
+        '.VVYWWWWYVV.',
+        '..VVYYYYVV..',
+        '....VVVV....',
+        '...PP..PP...',
+        '...P....P...',
+        '............',
+        '............',
+      ],
+    },
   };
 
   const weapons = {} as Record<WeaponId, HTMLCanvasElement>;
@@ -379,6 +413,11 @@ export function getSpriteCache(): SpriteCache {
       tataka_shaman: makeDemonSprite('#C084FC', '#22D3EE', '#F43F5E', false),
       boss_khardushan: makeDemonSprite('#EF4444', '#F59E0B', '#FDE047', true),
       boss_kumbhakarna: makeDemonSprite('#9333EA', '#FACC15', '#EF4444', true),
+      simhika_grasper: makeDemonSprite('#0891B2', '#22D3EE', '#FDE047', false),
+      akampana_charger: makeDemonSprite('#B91C1C', '#F59E0B', '#FFFBEB', false),
+      virupaksha_sorcerer: makeDemonSprite('#5B21B6', '#C084FC', '#22D3EE', false),
+      kabandha: makeDemonSprite('#78350F', '#D97706', '#EF4444', true),
+      boss_indrajit: makeDemonSprite('#4C1D95', '#A78BFA', '#FDE047', true),
       boss_ravana: [
         createPixelCanvas(ravanaGrid1, ravanaPalette, 3),
         createPixelCanvas(ravanaGrid2, ravanaPalette, 3),

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Volume2, VolumeX, Pause, BookOpen, Zap, Shield, Heart, Star } from 'lucide-react';
-import { EquippedWeapon, PlayerStats, WEAPONS, WEAPON_SYNERGIES, WeaponClass } from '../data/gameData';
+import { EquippedWeapon, PlayerStats, WAVE_CONFIGS, WEAPONS, WEAPON_SYNERGIES, WeaponClass } from '../data/gameData';
 
 interface TopHudProps {
   hp: number;
@@ -172,7 +172,7 @@ export const TopHud: React.FC<TopHudProps> = ({
         <div className="pointer-events-auto flex flex-col items-center gap-1.5 order-first sm:order-none w-full sm:w-auto sm:mx-auto">
           <div className="b-panel-hard px-4 py-2 text-center min-w-[190px] sm:min-w-[250px]">
             <div className="b-label-sm text-ink-soft">
-              WAVE {String(wave).padStart(2, '0')} OF 10
+              WAVE {String(wave).padStart(2, '0')} OF {WAVE_CONFIGS.length}
             </div>
             <div className="b-label text-ink mt-0.5 truncate max-w-[230px]">
               {waveTitle}
