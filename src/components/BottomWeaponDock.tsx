@@ -21,39 +21,34 @@ export const BottomWeaponDock: React.FC<BottomWeaponDockProps> = ({ weapons, sta
         const scaled = getScaledWeaponStats(eq.id, eq.tier, stats);
         const tierStyle = TIER_COLORS[eq.tier];
         return (
-          <div
-            className="mb-1.5 w-72 bg-paper border-2 border-ink shadow-[4px_4px_0_0_#111110] animate-b-in"
-          >
-            <div className="flex items-center justify-between px-2 py-1 border-b-2 border-ink">
-              <span className="b-label truncate">{def.name}</span>
+          <div className="mb-1.5 w-76 max-w-[92vw] bg-paper border-2 border-ink shadow-[4px_4px_0_0_#000] animate-b-in">
+            <div className="flex items-center justify-between px-2 py-1.5 border-b-2 border-ink">
+              <span className="b-label text-ink truncate">{def.name}</span>
               <span
-                className="b-label-sm px-1 py-0.5 border-2 border-ink"
-                style={{ background: tierStyle.border, color: '#111110' }}
+                className="b-label-sm px-1 py-0.5 border-2 border-ink text-void shrink-0"
+                style={{ background: tierStyle.border }}
               >
                 {TIER_NAMES[eq.tier]}
               </span>
             </div>
-            <div className="px-2 py-1 b-label-sm text-muted border-b border-ink/20">
-              {def.sanskritName} / {def.deity}
-            </div>
-            <p className="px-2 py-1.5 text-[11px] leading-snug text-ink-soft">
+            <p className="px-2 py-1.5 text-[11px] leading-relaxed text-ink-soft">
               {def.specialEffect}
             </p>
             <div className="grid grid-cols-2 border-t-2 border-ink">
               {[
-                ['DMG', scaled.damage],
-                ['CD', `${(scaled.cooldownMs / 1000).toFixed(2)}s`],
+                ['DAMAGE', scaled.damage],
+                ['COOLDOWN', `${(scaled.cooldownMs / 1000).toFixed(2)}s`],
                 ['CRIT', `${scaled.critChance}%`],
                 ['RANGE', `${scaled.range}px`],
               ].map(([k, v], i) => (
                 <div
                   key={k as string}
-                  className={`flex justify-between px-2 py-0.5 b-num text-[10px] ${
-                    i % 2 === 1 ? 'border-l border-ink/25' : ''
-                  } ${i > 1 ? 'border-t border-ink/25' : ''}`}
+                  className={`flex justify-between items-baseline px-2 py-1 ${
+                    i % 2 === 1 ? 'border-l border-paper-ink' : ''
+                  } ${i > 1 ? 'border-t border-paper-ink' : ''}`}
                 >
-                  <span className="text-muted">{k}</span>
-                  <span className="font-bold">{v}</span>
+                  <span className="b-label-sm text-muted">{k}</span>
+                  <span className="b-num text-[11px] font-bold text-ink">{v}</span>
                 </div>
               ))}
             </div>
@@ -64,10 +59,9 @@ export const BottomWeaponDock: React.FC<BottomWeaponDockProps> = ({ weapons, sta
       {/* DOCK */}
       <div className="pointer-events-auto flex items-stretch b-panel-hard">
         <div className="hidden md:flex flex-col justify-center px-2.5 border-r-2 border-ink">
-          <div className="b-label-sm text-muted">ARSENAL</div>
-          <div className="b-num text-[11px] font-bold">
-            {weapons.length}
-            <span className="text-muted">/6</span>
+          <div className="b-label-sm text-muted">WEAPONS</div>
+          <div className="b-num text-xs font-bold text-ink">
+            {weapons.length}<span className="text-muted">/6</span>
           </div>
         </div>
 
@@ -77,10 +71,10 @@ export const BottomWeaponDock: React.FC<BottomWeaponDockProps> = ({ weapons, sta
               return (
                 <div
                   key={idx}
-                  className="w-11 h-11 sm:w-12 sm:h-12 border-2 border-dashed border-ink/35 flex flex-col items-center justify-center"
+                  className="w-11 h-12 sm:w-12 sm:h-13 border-2 border-dashed border-paper-ink flex items-center justify-center"
                 >
-                  <span className="b-num text-[10px] text-muted leading-none">
-                    {String(idx + 1).padStart(2, '0')}
+                  <span className="b-num text-[10px] text-muted">
+                    {idx + 1}
                   </span>
                 </div>
               );
@@ -94,16 +88,16 @@ export const BottomWeaponDock: React.FC<BottomWeaponDockProps> = ({ weapons, sta
                 key={slot.uid}
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
-                className="relative w-11 h-11 sm:w-12 sm:h-12 border-2 border-ink flex flex-col items-center justify-center cursor-pointer transition-transform hover:-translate-y-0.5"
+                className="relative w-11 h-12 sm:w-12 sm:h-13 border-2 border-ink flex flex-col items-center justify-center cursor-pointer transition-transform hover:-translate-y-0.5"
                 style={{ background: tierStyle.bg }}
               >
-                <PixelWeaponIcon weaponId={slot.id} size={26} />
-                <span className="b-label-sm text-[7px] leading-none mt-0.5 truncate max-w-[92%] text-ink">
+                <PixelWeaponIcon weaponId={slot.id} size={24} />
+                <span className="b-label-sm text-[7px] leading-none mt-1 truncate max-w-[92%] text-ink">
                   {def.name.split(' ')[0]}
                 </span>
                 <span
-                  className="absolute -top-[7px] -right-[7px] b-num text-[8px] font-extrabold px-1 leading-[11px] border-2 border-ink"
-                  style={{ background: tierStyle.border, color: '#111110' }}
+                  className="absolute -top-2 -right-2 b-num text-[9px] font-extrabold px-1 leading-[12px] border-2 border-ink text-void"
+                  style={{ background: tierStyle.border }}
                 >
                   {['I', 'II', 'III', 'IV'][slot.tier - 1]}
                 </span>
@@ -112,7 +106,7 @@ export const BottomWeaponDock: React.FC<BottomWeaponDockProps> = ({ weapons, sta
           })}
         </div>
 
-        <div className="hidden lg:flex flex-col justify-center pl-2.5 pr-3 border-l-2 border-ink b-label-sm text-muted">
+        <div className="hidden lg:flex flex-col justify-center pl-2.5 pr-3 border-l-2 border-ink b-label-sm text-muted gap-0.5">
           <span>WASD MOVE</span>
           <span>SPACE DASH</span>
         </div>
