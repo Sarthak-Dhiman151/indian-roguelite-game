@@ -1,0 +1,27 @@
+name: Verify Pages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/68b0ea05-indian-roguelite-game]
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch live site and classify
+        run: |
+          sleep 20
+          URL="https://sarthak-dhiman151.github.io/indian-roguelite-game/"
+          CODE=$(curl -sS -o /tmp/live.html -w '%{http_code}' --max-time 30 "$URL" || echo CURLFAIL)
+          BYTES=$(wc -c < /tmp/live.html 2>/dev/null || echo 0)
+          if grep -q 'src="/src/main.tsx"' /tmp/live.html; then
+            VERDICT=RAW_SOURCE_UNBUILT
+          elif grep -q 'type="module" crossorigin' /tmp/live.html; then
+            VERDICT=BUILT_SINGLEFILE
+          else
+            VERDICT=UNKNOWN
+          fi
+          if grep -q -- '--color-ink' /tmp/live.html; then TOKENS=PRESENT; else TOKENS=ABSENT; fi
+          echo "VERDICT=$VERDICT http=$CODE bytes=$BYTES tokens=$TOKENS"
+          echo "::error title=PAGES_PROBE::verdict=$VERDICT http=$CODE bytes=$BYTES tokens=$TOKENS"
