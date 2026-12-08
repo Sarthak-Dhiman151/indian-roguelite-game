@@ -12,28 +12,28 @@ jobs:
       - name: Fetch live site and classify
         run: |
           URL="https://sarthak-dhiman151.github.io/indian-roguelite-game/"
-          echo "=== GET $URL ==="
           CODE=$(curl -sS -o /tmp/live.html -w '%{http_code}' --max-time 30 "$URL" || echo "CURLFAIL")
-          echo "HTTP status: $CODE"
-          echo "Bytes: $(wc -c < /tmp/live.html 2>/dev/null || echo 0)"
-          echo "=== HEADERS ==="
-          curl -sSI --max-time 30 "$URL" || true
-          echo "=== FIRST 700 BYTES ==="
-          head -c 700 /tmp/live.html || true
-          echo
-          echo "=== CLASSIFICATION ==="
+          BYTES=$(wc -c < /tmp/live.html 2>/dev/null || echo 0)
           if grep -q 'src="/src/main.tsx"' /tmp/live.html; then
-            echo "RESULT: RAW_SOURCE_UNBUILT  <-- legacy publisher serving repo root (BROKEN)"
-          fi
-          if grep -q 'type="module" crossorigin' /tmp/live.html; then
-            echo "RESULT: BUILT_SINGLEFILE  <-- Actions artifact served (CORRECT)"
-          fi
-          if grep -q -- '--color-ink' /tmp/live.html; then
-            echo "marker: brutalist CSS tokens present (good)"
+            VERDICT="RAW_SOURCE_UNBUILT"
+          elif grep -q 'type="module" crossorigin' /tmp/live.html; then
+            VERDICT="BUILT_SINGLEFILE"
           else
-            echo "marker: brutalist CSS tokens ABSENT"
+            VERDICT="UNKNOWN"
           fi
-          echo "title: $(grep -oi '<title>[^<]*</title>' /tmp/live.html | head -1)"
-          echo "=== SOURCE PATH PROBES ==="
-          curl -sS -o /dev/null -w 'src/main.tsx -> HTTP %{http_code}\n' --max-time 20 "https://sarthak-dhiman151.github.io/src/main.tsx" || true
-          curl -sS -o /dev/null -w 'repo/src/main.tsx -> HTTP %{http_code}\n' --max-time 20 "https://sarthak-dhiman151.github.io/indian-roguelite-game/src/main.tsx" || true
+          if grep -q -- '--color-ink' /tmp/live.html; then TOKENS="PRESENT"; else TOKENS="ABSENT"; fi
+          TITLE=$(grep -oi '<title>[^<]*</title>' /tmp/live.html | head -1 | tr -d '\n')
+          echo "VERDICT=$VERDICT CODE=$CODE BYTES=$BYTES TOKENS=$TOKENS"
+          {
+            echo "## Pages probe"
+            echo "| field | value |"
+            echo "| --- | --- |"
+            echo "| verdict | \`$VERDICT\` |"
+            echo "| http | \`$CODE\` |"
+            echo "| bytes | \`$BYTES\` |"
+            echo "| tokens | \`$TOKENS\` |"
+            echo "| title | $TITLE |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          # Emit as an error annotation so it is readable via the API
+          echo "::error title=PAGES_PROBE::verdict=$VERDICT http=$CODE bytes=$BYTES tokens=$TOKENS title=$TITLE"
+          exit 1
