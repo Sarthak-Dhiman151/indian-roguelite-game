@@ -1,9 +1,9 @@
-name: Diagnose Pages
+name: Verify Pages
 
 on:
+  workflow_dispatch:
   push:
     branches: [arena/68b0ea05-indian-roguelite-game]
-  workflow_dispatch:
 
 jobs:
   probe:
@@ -11,29 +11,17 @@ jobs:
     steps:
       - name: Fetch live site and classify
         run: |
+          sleep 20
           URL="https://sarthak-dhiman151.github.io/indian-roguelite-game/"
-          CODE=$(curl -sS -o /tmp/live.html -w '%{http_code}' --max-time 30 "$URL" || echo "CURLFAIL")
+          CODE=$(curl -sS -o /tmp/live.html -w '%{http_code}' --max-time 30 "$URL" || echo CURLFAIL)
           BYTES=$(wc -c < /tmp/live.html 2>/dev/null || echo 0)
           if grep -q 'src="/src/main.tsx"' /tmp/live.html; then
-            VERDICT="RAW_SOURCE_UNBUILT"
+            VERDICT=RAW_SOURCE_UNBUILT
           elif grep -q 'type="module" crossorigin' /tmp/live.html; then
-            VERDICT="BUILT_SINGLEFILE"
+            VERDICT=BUILT_SINGLEFILE
           else
-            VERDICT="UNKNOWN"
+            VERDICT=UNKNOWN
           fi
-          if grep -q -- '--color-ink' /tmp/live.html; then TOKENS="PRESENT"; else TOKENS="ABSENT"; fi
-          TITLE=$(grep -oi '<title>[^<]*</title>' /tmp/live.html | head -1 | tr -d '\n')
-          echo "VERDICT=$VERDICT CODE=$CODE BYTES=$BYTES TOKENS=$TOKENS"
-          {
-            echo "## Pages probe"
-            echo "| field | value |"
-            echo "| --- | --- |"
-            echo "| verdict | \`$VERDICT\` |"
-            echo "| http | \`$CODE\` |"
-            echo "| bytes | \`$BYTES\` |"
-            echo "| tokens | \`$TOKENS\` |"
-            echo "| title | $TITLE |"
-          } >> "$GITHUB_STEP_SUMMARY"
-          # Emit as an error annotation so it is readable via the API
-          echo "::error title=PAGES_PROBE::verdict=$VERDICT http=$CODE bytes=$BYTES tokens=$TOKENS title=$TITLE"
-          exit 1
+          if grep -q -- '--color-ink' /tmp/live.html; then TOKENS=PRESENT; else TOKENS=ABSENT; fi
+          echo "VERDICT=$VERDICT http=$CODE bytes=$BYTES tokens=$TOKENS"
+          echo "::error title=PAGES_PROBE::verdict=$VERDICT http=$CODE bytes=$BYTES tokens=$TOKENS"

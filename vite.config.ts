@@ -14,6 +14,15 @@ export default defineConfig({
   // https://<user>.github.io/<repo>/ (GitHub Pages project sites).
   base: "./",
   plugins: [react(), tailwindcss(), viteSingleFile()],
+  build: {
+    // The repo-root index.html is the *built* single-file bundle, committed so
+    // GitHub Pages' legacy "deploy from branch" publisher serves the real app
+    // instead of the unbuilt source. The editable Vite template lives in
+    // vite-index.html to avoid a build feeding on its own output.
+    rollupOptions: {
+      input: path.resolve(__dirname, "vite-index.html"),
+    },
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),
