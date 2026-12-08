@@ -1,10 +1,31 @@
 @import "tailwindcss";
 
+@theme {
+  --color-paper: #f2efe6;
+  --color-paper-dim: #e6e2d5;
+  --color-paper-ink: #d9d4c4;
+  --color-ink: #111110;
+  --color-ink-soft: #35352f;
+  --color-accent: #e23d18;
+  --color-accent-deep: #b02c0e;
+  --color-muted: #8f8a7a;
+}
+
 @layer base {
   :root {
-    --font-pixel: 'Press Start 2P', monospace;
-    --font-ui: 'Chakra Petch', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    /* --- Brutalist tokens: paper, ink, one accent --- */
+    --paper: #f2efe6;
+    --paper-dim: #e6e2d5;
+    --paper-ink: #d9d4c4;
+    --ink: #111110;
+    --ink-soft: #35352f;
+    --accent: #e23d18;
+    --accent-deep: #b02c0e;
+    --muted: #8f8a7a;
+
+    --font-display: "Archivo Black", sans-serif;
+    --font-ui: "Space Grotesk", sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
   }
 
   * {
@@ -16,88 +37,271 @@
   body {
     margin: 0;
     padding: 0;
-    background-color: #090612;
-    color: #FFFBEB;
+    background-color: #0b0b0a;
+    color: var(--ink);
     font-family: var(--font-ui);
     overflow: hidden;
   }
 }
 
-.font-pixel {
-  font-family: var(--font-pixel);
-  letter-spacing: 0.04em;
-  line-height: 1.4;
+/* ============ TYPE ============ */
+.font-pixel,
+.b-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  text-transform: uppercase;
 }
 
 .font-ui {
   font-family: var(--font-ui);
 }
 
-.font-mono-num {
+.font-mono-num,
+.b-num {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }
 
+.b-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.b-label-sm {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+
+/* ============ SURFACES ============ */
+/* Flat sheet, no shadow */
+.b-panel {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+}
+
+/* Sheet with hard offset shadow (the brutalist signature) */
+.b-panel-hard {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 6px 6px 0 0 var(--ink);
+}
+
+.b-panel-ink {
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+}
+
+.b-panel-accent {
+  background: var(--accent);
+  color: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+}
+
+/* Inverted sheet */
+.b-invert {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.b-inset {
+  background: var(--paper-dim);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+}
+
+/* Rules */
+.b-rule {
+  border-top: 2px solid var(--ink);
+}
+.b-rule-thin {
+  border-top: 1px solid var(--ink);
+}
+.b-divider-x {
+  border-left: 2px solid var(--ink);
+}
+
+/* ============ BUTTONS ============ */
+.b-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 0 var(--ink);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+  transition: transform 70ms linear, box-shadow 70ms linear, background 70ms linear;
+}
+
+.b-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 0 var(--ink);
+}
+
+.b-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 0 var(--ink);
+}
+
+.b-btn:disabled,
+.b-btn[disabled] {
+  cursor: not-allowed;
+  background: var(--paper-dim);
+  color: var(--muted);
+  border-color: var(--muted);
+  box-shadow: 3px 3px 0 0 var(--muted);
+  transform: none;
+}
+
+.b-btn-primary {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.b-btn-primary:disabled,
+.b-btn-primary[disabled] {
+  background: var(--paper-dim);
+  color: var(--muted);
+}
+
+.b-btn-ink {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.b-btn-ink:disabled,
+.b-btn-ink[disabled] {
+  background: var(--paper-ink);
+  color: var(--muted);
+}
+
+/* Square icon button */
+.b-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  cursor: pointer;
+  transition: background 70ms linear, color 70ms linear;
+}
+
+.b-icon-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ============ BARS ============ */
+.b-bar {
+  position: relative;
+  width: 100%;
+  background: var(--paper-ink);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.b-bar-fill {
+  height: 100%;
+  transition: width 120ms linear;
+}
+
+/* ============ MISC ============ */
 .pixelated {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
 
-/* Temple Carved Octagonal Card Clip */
-.temple-card {
-  clip-path: polygon(
-    10px 0, calc(100% - 10px) 0,
-    100% 10px, 100% calc(100% - 10px),
-    calc(100% - 10px) 100%, 10px 100%,
-    0 calc(100% - 10px), 0 10px
-  );
+/* Hard grid backdrop for full-screen menus */
+.b-grid-bg {
+  background-color: var(--paper);
+  background-image:
+    repeating-linear-gradient(to right, rgba(17, 17, 16, 0.07) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(to bottom, rgba(17, 17, 16, 0.07) 0 1px, transparent 1px 48px);
 }
 
-.temple-card-sm {
-  clip-path: polygon(
-    6px 0, calc(100% - 6px) 0,
-    100% 6px, 100% calc(100% - 6px),
-    calc(100% - 6px) 100%, 6px 100%,
-    0 calc(100% - 6px), 0 6px
-  );
+/* Dotted paper for modals */
+.b-dot-bg {
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(17, 17, 16, 0.13) 1px, transparent 1px);
+  background-size: 14px 14px;
 }
 
-/* Pixel Gold Frame Shadow */
-.gold-frame {
-  border: 2px solid #F59E0B;
-  box-shadow: 0 0 0 2px #090612, inset 0 0 18px rgba(245, 158, 11, 0.16), 0 8px 24px rgba(0, 0, 0, 0.75);
+/* Static index number, big and light */
+.b-index {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--paper-ink);
 }
 
-.gold-frame-subtle {
-  border: 1px solid rgba(245, 158, 11, 0.4);
-  box-shadow: inset 0 0 12px rgba(245, 158, 11, 0.08);
+/* Hover invert block */
+.b-hover-invert {
+  transition: background 80ms linear, color 80ms linear, box-shadow 80ms linear, transform 80ms linear;
+  cursor: pointer;
+}
+.b-hover-invert:hover {
+  background: var(--ink);
+  color: var(--paper);
 }
 
-/* Custom Scrollbar for Modals */
+/* Custom Scrollbar — squared off */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 10px;
+  height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #110b1f;
+  background: var(--paper-dim);
+  border-left: 2px solid var(--ink);
 }
 ::-webkit-scrollbar-thumb {
-  background: #92400e;
-  border-radius: 2px;
+  background: var(--ink);
+  border-radius: 0;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #f59e0b;
+  background: var(--accent);
 }
 
-@keyframes pulse-glow {
-  0%, 100% {
-    filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.6));
-  }
-  50% {
-    filter: drop-shadow(0 0 14px rgba(255, 107, 26, 0.95));
-  }
+@keyframes b-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.25; }
 }
 
-.animate-saffron-glow {
-  animation: pulse-glow 2.2s infinite ease-in-out;
+.animate-b-blink {
+  animation: b-blink 0.9s steps(1, end) infinite;
+}
+
+@keyframes b-slide-in {
+  from { transform: translateY(6px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-b-in {
+  animation: b-slide-in 120ms linear both;
 }

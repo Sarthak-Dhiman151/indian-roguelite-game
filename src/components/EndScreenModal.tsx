@@ -1,5 +1,5 @@
 import React from 'react';
-import { RotateCcw, Trophy, Skull, Play, Home } from 'lucide-react';
+import { RotateCcw, ArrowRight, Home } from 'lucide-react';
 import { EquippedWeapon, TIER_COLORS, WEAPONS } from '../data/gameData';
 import { PixelWeaponIcon } from './PixelWeaponIcon';
 
@@ -28,134 +28,108 @@ export const EndScreenModal: React.FC<EndScreenModalProps> = ({
   onRestart,
   onReturnTitle,
 }) => {
+  const heading =
+    mode === 'victory'
+      ? 'RAVANA VANQUISHED'
+      : mode === 'defeat'
+      ? 'PRANA DEPLETED'
+      : 'PAUSED';
+
+  const tag =
+    mode === 'victory' ? 'VICTORY' : mode === 'defeat' ? 'DEFEAT' : 'PAUSE';
+
+  const blurb =
+    mode === 'victory'
+      ? 'Lanka has fallen. Dharma is restored across the three worlds.'
+      : mode === 'defeat'
+      ? `The horde broke through on wave ${wave}. The flame of Dharma awaits your next invocation.`
+      : 'The battlefield is suspended. Resume when ready.';
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
-      <div className="max-w-lg w-full bg-[#120C24] temple-card gold-frame p-6 flex flex-col items-center text-center">
-        {mode === 'victory' && (
-          <>
-            <div className="w-14 h-14 rounded-full bg-amber-500/20 border-2 border-yellow-400 flex items-center justify-center text-yellow-300 mb-3 shadow-[0_0_25px_#f59e0b]">
-              <Trophy className="w-8 h-8" />
-            </div>
-            <div className="text-xs font-bold uppercase tracking-widest text-amber-400">
-              DHARMA VIJAYA • LANKA CONQUERED!
-            </div>
-            <h2 className="font-pixel text-xl sm:text-2xl text-yellow-300 mt-1">
-              DASHANANA RAVANA VANQUISHED!
-            </h2>
-            <p className="text-xs sm:text-sm text-amber-100/85 mt-2">
-              With the grace of the Kodanda bow and the celestial Astras, Shri Ram has triumphed over the legions of Lanka and restored Dharma across the three worlds!
-            </p>
-          </>
-        )}
-
-        {mode === 'defeat' && (
-          <>
-            <div className="w-14 h-14 rounded-full bg-rose-500/20 border-2 border-rose-500 flex items-center justify-center text-rose-400 mb-3">
-              <Skull className="w-8 h-8" />
-            </div>
-            <div className="text-xs font-bold uppercase tracking-widest text-rose-400">
-              RANN-BHOOMI FALLEN
-            </div>
-            <h2 className="font-pixel text-xl sm:text-2xl text-rose-300 mt-1">
-              PRANA DEPLETED ON WAVE {wave}
-            </h2>
-            <p className="text-xs sm:text-sm text-amber-100/80 mt-2">
-              The Rakshasa hordes overwhelmed the arena, yet the eternal flame of Dharma awaits your next invocation.
-            </p>
-          </>
-        )}
-
-        {mode === 'paused' && (
-          <>
-            <div className="text-xs font-bold uppercase tracking-widest text-amber-400">
-              MEDITATION PAUSE
-            </div>
-            <h2 className="font-pixel text-xl sm:text-2xl text-yellow-300 mt-1">
-              BATTLEFIELD SUSPENDED
-            </h2>
-          </>
-        )}
-
-        {/* Run Statistics Box */}
-        <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-2 my-5 bg-black/45 p-3 rounded border border-amber-500/25 font-mono-num">
-          <div>
-            <div className="text-[10px] text-amber-400 uppercase">Wave</div>
-            <div className="text-base font-bold text-yellow-300">{wave}</div>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-paper/92 backdrop-blur-[2px] p-3">
+      <div className="max-w-xl w-full b-panel-hard">
+        {/* HEADER */}
+        <div className="flex items-stretch border-b-2 border-ink">
+          <div
+            className={`px-3 py-2 flex items-center ${
+              mode === 'defeat' ? 'bg-accent text-paper' : 'b-invert'
+            }`}
+          >
+            <span className="b-label">{tag}</span>
           </div>
-          <div>
-            <div className="text-[10px] text-sky-400 uppercase">Punya Lvl</div>
-            <div className="text-base font-bold text-sky-300">{level}</div>
-          </div>
-          <div>
-            <div className="text-[10px] text-rose-400 uppercase">Slain</div>
-            <div className="text-base font-bold text-rose-300">{kills}</div>
-          </div>
-          <div>
-            <div className="text-[10px] text-amber-400 uppercase">Suvarna</div>
-            <div className="text-base font-bold text-yellow-300">₹{gold}</div>
+          <div className="flex-1 px-3 py-2 flex items-center justify-end">
+            <span className="b-label-sm text-muted">RUN SUMMARY</span>
           </div>
         </div>
 
-        {/* Equipped Arsenal Snapshot */}
-        <div className="w-full mb-5">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-2">
-            Equipped Orbital Arsenal:
+        <div className="p-3 sm:p-4">
+          <h2 className="b-display text-2xl sm:text-3xl leading-none mb-1">
+            {heading}
+          </h2>
+          <p className="text-xs text-ink-soft leading-snug mb-3">{blurb}</p>
+
+          {/* STATS GRID */}
+          <div className="grid grid-cols-4 border-2 border-ink mb-3">
+            {[
+              ['WAVE', String(wave).padStart(2, '0')],
+              ['LEVEL', String(level).padStart(2, '0')],
+              ['SLAIN', String(kills)],
+              ['GOLD', String(gold)],
+            ].map(([k, v], i) => (
+              <div key={k} className={`px-2 py-1.5 ${i > 0 ? 'border-l-2 border-ink' : ''}`}>
+                <div className="b-label-sm text-muted leading-none mb-1">{k}</div>
+                <div className="b-num text-base font-extrabold leading-none">{v}</div>
+              </div>
+            ))}
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            {weapons.map((w) => {
-              const style = TIER_COLORS[w.tier];
-              return (
-                <div
-                  key={w.uid}
-                  className="px-2.5 py-1.5 rounded flex items-center gap-1.5 text-xs"
-                  style={{ backgroundColor: style.bg, border: `1px solid ${style.border}`, color: style.text }}
-                >
-                  <PixelWeaponIcon weaponId={w.id} size={22} />
-                  <span className="font-bold">{WEAPONS[w.id].name}</span>
-                  <span className="font-mono-num text-[10px]">T{w.tier}</span>
-                </div>
-              );
-            })}
+
+          {/* ARSENAL */}
+          <div className="mb-4">
+            <div className="b-label-sm text-muted mb-1.5">ARSENAL</div>
+            <div className="flex flex-wrap gap-1">
+              {weapons.map((w) => {
+                const style = TIER_COLORS[w.tier];
+                return (
+                  <span
+                    key={w.uid}
+                    className="flex items-center gap-1 px-1.5 py-0.5 border-2 border-ink"
+                    style={{ background: style.bg }}
+                  >
+                    <PixelWeaponIcon weaponId={w.id} size={16} />
+                    <span className="b-label-sm text-ink">
+                      {WEAPONS[w.id].name.split(' ')[0]}
+                    </span>
+                    <span className="b-num text-[9px] font-bold text-ink">
+                      T{w.tier}
+                    </span>
+                  </span>
+                );
+              })}
+            </div>
           </div>
-        </div>
 
-        {/* Action Buttons */}
-        <div className="w-full flex flex-col sm:flex-row gap-2.5">
-          {mode === 'paused' && onResume && (
-            <button
-              onClick={onResume}
-              className="flex-1 py-3 px-4 rounded bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <Play className="w-4 h-4 fill-white" />
-              <span>Resume Battle</span>
+          {/* ACTIONS */}
+          <div className="flex flex-col sm:flex-row gap-2">
+            {mode === 'paused' && onResume && (
+              <button onClick={onResume} className="b-btn b-btn-primary flex-1">
+                RESUME <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            )}
+
+            {mode === 'victory' && onContinueEndless && (
+              <button onClick={onContinueEndless} className="b-btn b-btn-primary flex-1">
+                ENDLESS MODE <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            )}
+
+            <button onClick={onRestart} className={`b-btn flex-1 ${mode === 'paused' ? 'b-btn-primary' : ''}`}>
+              <RotateCcw className="w-3.5 h-3.5" /> NEW RUN
             </button>
-          )}
 
-          {mode === 'victory' && onContinueEndless && (
-            <button
-              onClick={onContinueEndless}
-              className="flex-1 py-3 px-4 rounded bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-[0_0_15px_#10b981]"
-            >
-              <Play className="w-4 h-4 fill-white" />
-              <span>Enter Endless Yajna Mode</span>
+            <button onClick={onReturnTitle} className="b-btn b-btn-ink sm:flex-none">
+              <Home className="w-3.5 h-3.5" /> TITLE
             </button>
-          )}
-
-          <button
-            onClick={onRestart}
-            className="flex-1 py-3 px-4 rounded bg-gradient-to-r from-amber-600 to-orange-500 hover:from-amber-500 hover:to-orange-400 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <RotateCcw className="w-4 h-4" />
-            <span>New Run</span>
-          </button>
-
-          <button
-            onClick={onReturnTitle}
-            className="py-3 px-4 rounded bg-slate-900 hover:bg-slate-800 border border-amber-500/40 text-amber-200 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <Home className="w-4 h-4" />
-            <span>Title</span>
-          </button>
+          </div>
         </div>
       </div>
     </div>
